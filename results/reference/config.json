@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    "xor",
+    "iris",
+    "regression"
+  ],
+  "seeds": [
+    7,
+    17,
+    27,
+    37,
+    47,
+    57,
+    67,
+    77,
+    87,
+    97
+  ],
+  "options": {
+    "max_evaluations": 4000,
+    "max_iterations": 4000,
+    "gradient_tolerance": 1e-05,
+    "c1": 0.0001,
+    "c2": 0.9
+  },
+  "regularization": 0.0001,
+  "target_objectives": {
+    "xor": 0.1,
+    "iris": 0.1,
+    "regression": 0.01
+  },
+  "data_seed": 2026,
+  "split_fractions": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "initialization_seed_offset": 10000,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "processor": "",
+  "thread_policy": "One thread requested for BLAS and OpenMP before importing NumPy",
+  "selection": "Final accepted iterate; validation and test are never used for model selection",
+  "order": "GD first when seed modulo 20 is below 10, otherwise BFGS first",
+  "data_sha256": {
+    "xor": "b139458a1ef1117fcd5d5edec20b141180ce8ffb5b2829a9e0ec23accbbff52f",
+    "iris": "aa06b8008ceba42efc654be0f83fdafc786239c9e8f13146044d078f5aab8f23",
+    "regression": "07f1fb770b21bef51ee86a2d7c003fb1e77454a619fb830f076e7d73f17ea961"
+  }
+}

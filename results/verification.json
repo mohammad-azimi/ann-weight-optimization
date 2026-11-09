@@ -1,0 +1,46 @@
+{
+  "tests_run": 20,
+  "failures": 0,
+  "errors": 0,
+  "all_passed": true,
+  "finite_difference_step": "1e-6 times max(1, abs(parameter))",
+  "gradient_checks": [
+    {
+      "task": "binary",
+      "architecture": [
+        2,
+        4,
+        1
+      ],
+      "parameters": 17,
+      "relative_gradient_error": 1.5907098901706946e-10,
+      "maximum_absolute_gradient_error": 7.404536055480304e-11,
+      "passed": true
+    },
+    {
+      "task": "multiclass",
+      "architecture": [
+        3,
+        4,
+        3
+      ],
+      "parameters": 31,
+      "relative_gradient_error": 5.382412098418829e-10,
+      "maximum_absolute_gradient_error": 1.8287750133683112e-10,
+      "passed": true
+    },
+    {
+      "task": "regression",
+      "architecture": [
+        2,
+        4,
+        3,
+        1
+      ],
+      "parameters": 31,
+      "relative_gradient_error": 9.057531724837444e-11,
+      "maximum_absolute_gradient_error": 3.66056351897015e-11,
+      "passed": true
+    }
+  ]
+}

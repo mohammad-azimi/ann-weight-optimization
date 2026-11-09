@@ -1,0 +1,12 @@
+{
+  "runs": 60,
+  "expected_runs": 60,
+  "verified_initializations": 60,
+  "consistent_objectives": 60,
+  "consistent_test_metrics": 60,
+  "valid_histories": 60,
+  "valid_partitions": 60,
+  "source_comments": [],
+  "source_non_ascii": [],
+  "all_passed": true
+}
