@@ -10,6 +10,7 @@ from annopt.experiment import load_model
 def main():
     parser = argparse.ArgumentParser(description="Predict using a saved neural network and its training scaler.")
     parser.add_argument("--model", required=True, type=Path)
+    # A list of values represents one sample. A CSV can contain multiple samples.
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--values", nargs="+", type=float)
     group.add_argument("--input", type=Path)
@@ -23,9 +24,11 @@ def main():
         features = np.loadtxt(arguments.input, delimiter=",", skiprows=int(arguments.skip_header), ndmin=2)
     if features.shape[1] != model.layers[0] or not np.all(np.isfinite(features)):
         parser.error("Inputs must contain the expected number of finite feature values.")
+    # Standardize raw inputs with the saved training statistics for this model.
     transformed = (features - mean) / scale
     predictions = model.predict(parameters, transformed)
     rows = [{"sample": index, "prediction": float(value)} for index, value in enumerate(predictions)]
+    # Include the probability assigned to every class when predicting class labels.
     if model.task != "regression":
         probabilities = model.predict_proba(parameters, transformed)
         for row, probability in zip(rows, probabilities):
